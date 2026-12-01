@@ -3,13 +3,13 @@
 
   const UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content"];
   const UTM_STORAGE_KEY = "ztt_utm_attribution_v1";
-  const WAITLIST_JOINED_KEY = "ztt_waitlist_joined_v1";
+  const WAITLIST_JOINED_KEY = "ztt_waitlist_joined_v2";
+  const DEFAULT_DISCORD_URL = "https://discord.gg/XFKa9nXpkx";
 
   const DEFAULT_CONFIG = {
-    WEB_SANDBOX_URL: "https://zero-to-trillion-rho.vercel.app/",
-    PLAY_STORE_LIVE: false,
-    PLAY_STORE_PACKAGE_ID: "",
-    SHOW_IOS_WAITLIST: true,
+    COMING_SOON_MODE: true,
+    SHOW_WAITLIST: true,
+    DISCORD_INVITE_URL: DEFAULT_DISCORD_URL,
     GA4_MEASUREMENT_ID: "",
     WAITLIST_WEBHOOK_URL: "",
   };
@@ -149,52 +149,23 @@
     }
   }
 
-  function hasJoinedWaitlist() {
+  function readJoinedWaitlistPlatform() {
     try {
-      return window.localStorage.getItem(WAITLIST_JOINED_KEY) === "1";
+      const raw = window.localStorage.getItem(WAITLIST_JOINED_KEY);
+      if (!raw) return null;
+      if (raw === "android" || raw === "ios") return raw;
+      return "android";
     } catch (_) {
-      return false;
+      return null;
     }
   }
 
-  function markWaitlistJoined() {
+  function markWaitlistJoined(platform) {
     try {
-      window.localStorage.setItem(WAITLIST_JOINED_KEY, "1");
+      window.localStorage.setItem(WAITLIST_JOINED_KEY, platform);
     } catch (_) {
       // Ignore storage restrictions in strict private WebViews.
     }
-  }
-
-  /**
-   * Append active UTM parameters cleanly onto WEB_SANDBOX_URL.
-   */
-  function buildWebSandboxUrl(baseUrl, utms) {
-    try {
-      const url = new URL(baseUrl);
-      UTM_KEYS.forEach((key) => {
-        if (utms[key]) {
-          url.searchParams.set(key, utms[key]);
-        }
-      });
-      return url.toString();
-    } catch (_) {
-      return baseUrl;
-    }
-  }
-
-  /**
-   * Build Google Play URL with URL-encoded &referrer= UTM query string.
-   */
-  function buildGooglePlayUrl(packageId, utms) {
-    const referrerParams = new URLSearchParams();
-    UTM_KEYS.forEach((key) => {
-      if (utms[key]) {
-        referrerParams.set(key, utms[key]);
-      }
-    });
-    const utmQueryString = referrerParams.toString();
-    const safePackageId = encodeURIComponent((packageId || "").trim());
-    return `https://play.google.com/store/apps/details?id=${safePackageId}&referrer=${encodeURIComponent(utmQueryString)}`;
   }
 
   /**
@@ -224,17 +195,21 @@
   /**
    * Emit a GA4 event with standardized attribution parameters.
    */
-  function trackEvent(eventName, utms, detectedOS) {
+  function trackEvent(eventName, utms, detectedOS, extraParams) {
     if (typeof window.gtag !== "function") {
       return;
     }
-    window.gtag("event", eventName, {
-      utm_source: utms.utm_source,
-      utm_medium: utms.utm_medium,
-      utm_campaign: utms.utm_campaign,
-      detected_os: detectedOS,
-      transport_type: "beacon",
-    });
+    const payload = Object.assign(
+      {
+        utm_source: utms.utm_source,
+        utm_medium: utms.utm_medium,
+        utm_campaign: utms.utm_campaign,
+        detected_os: detectedOS,
+        transport_type: "beacon",
+      },
+      extraParams || {}
+    );
+    window.gtag("event", eventName, payload);
   }
 
   /**
@@ -322,64 +297,22 @@
   }
 
   /**
-   * Configure primary/secondary CTAs based on detected OS and PLAY_STORE_LIVE flag.
+   * Bind Discord invite links and track clicks via GA4.
    */
-  function setupCtaStack(detectedOS, utms) {
-    const primaryCta = document.getElementById("primary-cta");
-    const primaryCtaLabel = document.getElementById("primary-cta-label");
-    const primaryCtaIcon = document.getElementById("primary-cta-icon");
-    const secondaryCta = document.getElementById("secondary-cta");
-    const ctaCaption = document.getElementById("cta-caption");
+  function setupDiscordCtas(detectedOS, utms) {
+    const discordUrl = (config.DISCORD_INVITE_URL || DEFAULT_DISCORD_URL).trim();
+    const ctaLinks = document.querySelectorAll("[data-discord-cta]");
+    if (!ctaLinks || !ctaLinks.length) return;
 
-    if (!primaryCta || !primaryCtaLabel) return;
-
-    const webSandboxUrl = buildWebSandboxUrl(config.WEB_SANDBOX_URL, utms);
-    const showGooglePlayPrimary =
-      Boolean(config.PLAY_STORE_LIVE) && detectedOS === "android";
-
-    if (showGooglePlayPrimary) {
-      const playUrl = buildGooglePlayUrl(config.PLAY_STORE_PACKAGE_ID, utms);
-      primaryCta.href = playUrl;
-      primaryCtaLabel.textContent = "Get it on Google Play";
-
-      if (primaryCtaIcon) {
-        primaryCtaIcon.innerHTML =
-          '<svg viewBox="0 0 20 20" width="18" height="18" fill="currentColor" xmlns="http://www.w3.org/2000/svg">' +
-          '<path d="M4.2 2.9c-.25.24-.4.6-.4 1.07v12.06c0 .47.15.83.4 1.07l.06.05 6.76-6.76v-.16L4.26 2.85l-.06.05zm9.01 9.02-2.25-2.25v-.16l2.25-2.25.05.03 2.67 1.52c.76.43.76 1.14 0 1.57l-2.67 1.51-.05.03zm-1.01 1.01L9.9 10.63l-5.64 5.64c.24.25.63.28 1.07.03l6.87-3.37zm0-5.86L5.33 3.7c-.44-.25-.83-.22-1.07.03l5.64 5.64 2.3-2.3z"/>' +
-          "</svg>";
-      }
-
-      primaryCta.addEventListener("click", () => {
-        trackEvent("cta_click_google_play", utms, detectedOS);
-      });
-
-      if (secondaryCta) {
-        secondaryCta.href = webSandboxUrl;
-        secondaryCta.hidden = false;
-        secondaryCta.addEventListener("click", () => {
-          trackEvent("cta_click_web_sandbox", utms, detectedOS);
+    ctaLinks.forEach((link) => {
+      link.href = discordUrl;
+      link.addEventListener("click", () => {
+        const location = link.dataset.discordCta || "hero";
+        trackEvent("discord_join_click", utms, detectedOS, {
+          cta_location: location,
         });
-      }
-
-      if (ctaCaption) {
-        ctaCaption.hidden = true;
-      }
-    } else {
-      primaryCta.href = webSandboxUrl;
-      primaryCtaLabel.textContent = "Play Instant Web Sandbox";
-
-      primaryCta.addEventListener("click", () => {
-        trackEvent("cta_click_web_sandbox", utms, detectedOS);
       });
-
-      if (secondaryCta) {
-        secondaryCta.hidden = true;
-      }
-
-      if (ctaCaption) {
-        ctaCaption.hidden = false;
-      }
-    }
+    });
   }
 
   /**
@@ -442,53 +375,102 @@
   }
 
   /**
-   * Setup compact iOS waitlist strip, OS highlighting, validation, and submission flow.
+   * Setup Early Access & Launch Waitlist form (Android + iOS platform selector,
+   * validation, loading/success/error inline states, and Discord invite in confirmation).
    */
   function setupWaitlist(detectedOS, utms) {
-    const strip = document.getElementById("waitlist-strip");
-    const eyebrow = document.getElementById("waitlist-eyebrow");
+    const card = document.getElementById("waitlist-card");
     const form = document.getElementById("waitlist-form");
     const input = document.getElementById("waitlist-email");
     const submitBtn = document.getElementById("waitlist-submit");
-    const statusEl = document.getElementById("waitlist-status");
+    const submitLabel = document.getElementById("waitlist-submit-label");
+    const statusBox = document.getElementById("waitlist-status");
+    const statusText = document.getElementById("waitlist-status-text");
+    const statusDiscordBtn = document.getElementById("waitlist-discord-cta");
+    const androidBtn = document.getElementById("platform-btn-android");
+    const iosBtn = document.getElementById("platform-btn-ios");
 
-    if (!strip || !form || !input || !submitBtn || !statusEl) return;
-
-    if (!config.SHOW_IOS_WAITLIST) {
-      strip.hidden = true;
+    if (
+      !card ||
+      !form ||
+      !input ||
+      !submitBtn ||
+      !submitLabel ||
+      !statusBox ||
+      !statusText
+    ) {
       return;
     }
 
-    strip.hidden = false;
-
-    if (detectedOS === "ios") {
-      strip.classList.add("waitlist-strip--highlighted");
-      if (eyebrow) {
-        eyebrow.hidden = false;
-      }
+    if (!config.SHOW_WAITLIST) {
+      card.hidden = true;
+      return;
     }
 
-    const setStatus = (message, tone) => {
-      statusEl.textContent = message;
-      statusEl.className = "waitlist-status";
-      if (tone === "success") {
-        statusEl.classList.add("waitlist-status--success");
-      } else if (tone === "error") {
-        statusEl.classList.add("waitlist-status--error");
-      }
-      statusEl.hidden = !message;
+    card.hidden = false;
+
+    const platformButtons = [androidBtn, iosBtn].filter(Boolean);
+    let selectedPlatform = detectedOS === "ios" ? "ios" : "android";
+
+    const selectPlatform = (platform) => {
+      selectedPlatform = platform === "ios" ? "ios" : "android";
+      platformButtons.forEach((btn) => {
+        const active = btn.dataset.platform === selectedPlatform;
+        btn.classList.toggle("is-selected", active);
+        btn.setAttribute("aria-checked", active ? "true" : "false");
+      });
     };
 
-    const setJoinedUI = () => {
+    selectPlatform(selectedPlatform);
+
+    platformButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (btn.disabled) return;
+        selectPlatform(btn.dataset.platform);
+      });
+    });
+
+    const setStatus = (message, tone) => {
+      statusText.textContent = message;
+      statusBox.className = "waitlist-status";
+      if (tone === "success") {
+        statusBox.classList.add("waitlist-status--success");
+        if (statusDiscordBtn) {
+          statusDiscordBtn.hidden = false;
+        }
+      } else if (tone === "error") {
+        statusBox.classList.add("waitlist-status--error");
+        if (statusDiscordBtn) {
+          statusDiscordBtn.hidden = true;
+        }
+      } else if (statusDiscordBtn) {
+        statusDiscordBtn.hidden = true;
+      }
+      statusBox.hidden = !message;
+    };
+
+    const setJoinedUI = (platform) => {
+      selectPlatform(platform);
       input.value = "";
       input.disabled = true;
       submitBtn.disabled = true;
-      submitBtn.textContent = "Joined";
-      setStatus("You're on the iOS waitlist. We'll notify you at launch.", "success");
+      submitBtn.removeAttribute("aria-busy");
+      platformButtons.forEach((btn) => {
+        btn.disabled = true;
+      });
+      submitLabel.textContent = "\u2713 Waitlist Joined";
+
+      const storeLabel =
+        platform === "ios" ? "iOS App Store" : "Google Play (Android)";
+      setStatus(
+        `You're on the Early Access waitlist for ${storeLabel}! We'll email you at launch — join our official Discord below for Closed Test invites.`,
+        "success"
+      );
     };
 
-    if (hasJoinedWaitlist()) {
-      setJoinedUI();
+    const alreadyJoinedPlatform = readJoinedWaitlistPlatform();
+    if (alreadyJoinedPlatform) {
+      setJoinedUI(alreadyJoinedPlatform);
       return;
     }
 
@@ -522,15 +504,20 @@
       if (input.classList) {
         input.classList.remove("waitlist-input--invalid");
       }
+
       input.disabled = true;
       submitBtn.disabled = true;
-      const originalLabel = submitBtn.textContent;
-      submitBtn.textContent = "Sending...";
+      submitBtn.setAttribute("aria-busy", "true");
+      platformButtons.forEach((btn) => {
+        btn.disabled = true;
+      });
+      const originalLabel = submitLabel.textContent;
+      submitLabel.textContent = "Joining Waitlist...";
 
       const payload = {
         email,
         os: detectedOS,
-        platform: "ios",
+        platform: selectedPlatform,
         detected_os: detectedOS,
         utm_source: utms.utm_source,
         utm_medium: utms.utm_medium,
@@ -543,13 +530,19 @@
       const submitted = await postWaitlistPayload(webhookUrl, payload);
 
       if (submitted) {
-        markWaitlistJoined();
-        trackEvent("ios_waitlist_submit", utms, detectedOS);
-        setJoinedUI();
+        markWaitlistJoined(selectedPlatform);
+        trackEvent("waitlist_submit", utms, detectedOS, {
+          target_platform: selectedPlatform,
+        });
+        setJoinedUI(selectedPlatform);
       } else {
         input.disabled = false;
         submitBtn.disabled = false;
-        submitBtn.textContent = originalLabel;
+        submitBtn.removeAttribute("aria-busy");
+        platformButtons.forEach((btn) => {
+          btn.disabled = false;
+        });
+        submitLabel.textContent = originalLabel;
         setStatus("Connection issue. Please check your signal and try again.", "error");
       }
     });
@@ -576,7 +569,7 @@
     );
 
     setupPhaseSwitcher();
-    setupCtaStack(detectedOS, utms);
+    setupDiscordCtas(detectedOS, utms);
     setupWaitlist(detectedOS, utms);
   }
 
