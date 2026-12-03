@@ -742,6 +742,64 @@
   }
 
   /**
+   * Copy press pitch text to clipboard on /presskit.
+   */
+  function setupCopyPitch() {
+    const btn = document.getElementById("copy-pitch-btn");
+    const pitchEl = document.getElementById("press-pitch-text");
+    const statusEl = document.getElementById("copy-pitch-status");
+    if (!btn || !pitchEl) return;
+
+    const defaultLabel = btn.textContent;
+    let resetTimer = null;
+
+    const showCopied = () => {
+      btn.textContent = "Pitch copied";
+      if (statusEl) {
+        statusEl.textContent = "Copied to clipboard.";
+        statusEl.hidden = false;
+      }
+      if (resetTimer) window.clearTimeout(resetTimer);
+      resetTimer = window.setTimeout(() => {
+        btn.textContent = defaultLabel;
+        if (statusEl) {
+          statusEl.textContent = "";
+          statusEl.hidden = true;
+        }
+      }, 2400);
+    };
+
+    btn.addEventListener("click", async () => {
+      const text = (pitchEl.textContent || "").trim();
+      if (!text) return;
+
+      try {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+          await navigator.clipboard.writeText(text);
+          showCopied();
+          return;
+        }
+      } catch (_) {
+        // Fall through to legacy selection copy.
+      }
+
+      const helper = document.createElement("textarea");
+      helper.value = text;
+      helper.setAttribute("readonly", "");
+      helper.style.position = "fixed";
+      helper.style.opacity = "0";
+      document.body.appendChild(helper);
+      helper.select();
+      try {
+        document.execCommand("copy");
+        showCopied();
+      } finally {
+        document.body.removeChild(helper);
+      }
+    });
+  }
+
+  /**
    * Bootstrap landing page on DOM ready.
    */
   function init() {
@@ -761,6 +819,7 @@
     setupHeroWaitlistJump();
     setupTerminalTour();
     setupEraExplorer();
+    setupCopyPitch();
     setupDiscordCtas(detectedOS, utms);
     setupWaitlist(detectedOS, utms);
   }

@@ -1,5 +1,11 @@
 {
   "cleanUrls": true,
+  "rewrites": [
+    {
+      "source": "/presskit",
+      "destination": "/presskit.html"
+    }
+  ],
   "redirects": [
     {
       "source": "/tt",
