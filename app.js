@@ -16,45 +16,131 @@
 
   const config = Object.assign({}, DEFAULT_CONFIG, window.ZTT_CONFIG || {});
 
-  const TELEMETRY_PHASES = {
-    seed: {
-      tag: "SANDBOX TELEMETRY • YR 1 Q2",
-      cycle: "RECOVERY",
-      tier: "TIER I • FOUNDER",
-      netWorth: "$18.4M",
-      progress: "1.8%",
-      milestone: "1.8% TO TRILLION",
-      leverage: "0.45x",
-      leverageSub: "12% LTV • Seed Line",
-      macro: "Recovery",
-      macroSub: "Policy 2.50% • CPI 1.8%",
-      fcf: "FCF +$4.2M/yr",
+  const TOUR_SCREENS = {
+    macro: {
+      src: "./assets/screen-macro.webp",
+      alt: "Global Macro Pulse, central bank forecast, and executive contract progress",
+      heading: "Read rates, inflation, and policy catalysts",
+      copy: "Monitor central bank rate odds, energy costs, and breaking economic headlines at 1D, 1W, or 1M pacing with smart auto-pause before shocks reprice your portfolio.",
+      stat1Label: "Time pacing",
+      stat1Value: "1D, 1W, 1M",
+      stat2Label: "Macro regimes",
+      stat2Value: "Bullish to Crisis",
     },
-    boom: {
-      tag: "SANDBOX TELEMETRY • YR 14 Q3",
-      cycle: "EXPANSION",
-      tier: "TIER IV • CONGLOMERATE",
-      netWorth: "$418.6B",
-      progress: "41.9%",
-      milestone: "41.9% TO TRILLION",
-      leverage: "1.42x",
-      leverageSub: "28% LTV • AAA Covenant",
-      macro: "Expansion",
-      macroSub: "Policy 3.25% • CPI 2.1%",
-      fcf: "FCF +$14.8B/yr",
+    markets: {
+      src: "./assets/screen-markets.webp",
+      alt: "Liquid markets screen showing Gold, Global Index ETF, 24-tick trend sparkline, and Auto-Invest Bot",
+      heading: "Trade five liquid asset classes with DCA automation",
+      copy: "Allocate buying power across Gold, Global Index ETF, Gov Bonds, Crude Oil, and Bitcoin. Unlock the Auto-Invest Bot at $25,000 net worth with automatic crisis protection.",
+      stat1Label: "Liquid assets",
+      stat1Value: "5 asset classes",
+      stat2Label: "Price history",
+      stat2Value: "24-tick sparklines",
     },
-    hegemon: {
-      tag: "SOVEREIGN CONTROL • YR 30 Q4",
-      cycle: "STAGFLATION",
-      tier: "TIER VI • HEGEMON",
-      netWorth: "$1.49T",
-      progress: "100%",
-      milestone: "100% GOAL REACHED",
-      leverage: "1.85x",
-      leverageSub: "31% LTV • Sovereign Tier",
-      macro: "Tightening",
-      macroSub: "Policy 10.25% • INF 10.2%",
-      fcf: "Cash $52.4B",
+    ipo: {
+      src: "./assets/screen-ipo.webp",
+      alt: "AI and Cloud Software Corp public IPO valuation, C-Suite hires, and R&D reinvestment",
+      heading: "Scale Tier 1 to Tier 5 and launch your IPO",
+      copy: "Grow private ventures into Global Titans, cross $25M enterprise value to float 20% equity at 18x to 35x public multiples, and appoint CTO, COO, and CFO leadership.",
+      stat1Label: "Public multiples",
+      stat1Value: "18.0x to 35.0x",
+      stat2Label: "Majority control",
+      stat2Value: "51% equity floor",
+    },
+    sbloc: {
+      src: "./assets/screen-sbloc.webp",
+      alt: "Equity-Backed Credit Line SBLOC showing 35% LTV health gauge and -35% crash stress test",
+      heading: "Borrow against public stock and stress-test margin risk",
+      copy: "Draw an SBLOC credit line up to 40% LTV without selling shares. Simulate -20% market corrections and -35% crashes before defending against 65% margin calls.",
+      stat1Label: "Max initial draw",
+      stat1Value: "40% LTV cap",
+      stat2Label: "Margin defense",
+      stat2Value: "30-day grace window",
+    },
+    sovereign: {
+      src: "./assets/screen-sovereign.webp",
+      alt: "Sovereign Control Room tracking $1.05T net worth, Global Wealth Index rank #1, and Legacy claim",
+      heading: "Command the Sovereign Control Room at $1 trillion",
+      copy: "Climb past 25 global rivals on the Global Wealth Index, lobby central bank policy at $1 billion, mint verified Milestone Certificates, and claim Legacy Prestige.",
+      stat1Label: "Endgame goal",
+      stat1Value: "$1.00T net worth",
+      stat2Label: "Global index",
+      stat2Value: "26 sovereign rivals",
+    },
+  };
+
+  const ERA_SCENARIOS = {
+    "modern-2026": {
+      title: "2026 Modern Global Economy",
+      brief:
+        "Navigate post-tightening cycles from a balanced baseline. Idle cash loses purchasing power to inflation while balanced yields reward disciplined capital allocation.",
+      inflation: "3.0%",
+      rate: "4.50%",
+      oil: "$72 / bbl",
+      regime: "Stable baseline",
+      strategyNote: "Balanced yield and corporate equity",
+      linePath: "M 24 176 C 120 172, 175 152, 232 128 C 292 102, 365 62, 456 32",
+      areaPath: "M 24 176 C 120 172, 175 152, 232 128 C 292 102, 365 62, 456 32 L 456 186 L 24 186 Z",
+      dots: [
+        [24, 176],
+        [176, 150],
+        [324, 88],
+        [456, 32],
+      ],
+    },
+    "crisis-2008": {
+      title: "2008 Global Financial Meltdown",
+      brief:
+        "Subprime mortgage defaults freeze global credit and reprice real estate 25% lower. Patient liquidity turns distressed entry prices into generational compounding.",
+      inflation: "3.8%",
+      rate: "5.25%",
+      oil: "$92 / bbl",
+      regime: "Credit crisis",
+      strategyNote: "Discounted property (-25%) and equities",
+      linePath: "M 24 178 C 82 184, 148 180, 208 158 C 278 130, 355 72, 456 28",
+      areaPath: "M 24 178 C 82 184, 148 180, 208 158 C 278 130, 355 72, 456 28 L 456 186 L 24 186 Z",
+      dots: [
+        [24, 178],
+        [168, 172],
+        [318, 98],
+        [456, 28],
+      ],
+    },
+    "stagflation-1970": {
+      title: "1970s Great Stagflation",
+      brief:
+        "Oil embargoes drive 11.0% annual CPI and $128 crude, eroding idle cash rapidly. Hard commodities and energy refining hedge runaway inflation while high rates squeeze debt.",
+      inflation: "11.0%",
+      rate: "8.50%",
+      oil: "$128 / bbl",
+      regime: "Recession shock",
+      strategyNote: "Gold, crude oil, and low leverage",
+      linePath: "M 24 178 C 110 178, 176 168, 242 146 C 314 122, 382 80, 456 40",
+      areaPath: "M 24 178 C 110 178, 176 168, 242 146 C 314 122, 382 80, 456 40 L 456 186 L 24 186 Z",
+      dots: [
+        [24, 178],
+        [186, 165],
+        [334, 108],
+        [456, 40],
+      ],
+    },
+    "pandemic-2020": {
+      title: "2020 Pandemic Supply Shock",
+      brief:
+        "Central banks slash policy rates to 0.25% as supply chains freeze and digital demand accelerates. Near-zero borrowing costs expand AI and Cloud multiples dramatically.",
+      inflation: "2.2%",
+      rate: "0.25%",
+      oil: "$52 / bbl",
+      regime: "Volatile ZIRP",
+      strategyNote: "Low-rate mortgages and tech multiples",
+      linePath: "M 24 176 C 102 162, 162 126, 232 96 C 304 66, 378 44, 456 26",
+      areaPath: "M 24 176 C 102 162, 162 126, 232 96 C 304 66, 378 44, 456 26 L 456 186 L 24 186 Z",
+      dots: [
+        [24, 176],
+        [164, 125],
+        [312, 64],
+        [456, 26],
+      ],
     },
   };
 
@@ -213,7 +299,7 @@
   }
 
   /**
-   * Automatically swap built-in SVG/CSS visuals with drop-in WebP assets when present.
+   * Automatically swap built-in SVG icon with drop-in WebP asset when present.
    */
   function bindAssetSwap(imgEl, fallbackEl) {
     if (!imgEl || !fallbackEl) return;
@@ -249,30 +335,77 @@
   }
 
   /**
-   * Interactive 3-era telemetry switcher on the coded fallback card.
+   * Add clean surface separation on the header once scrolled past top edge.
    */
-  function setupPhaseSwitcher() {
-    const buttons = document.querySelectorAll(".phase-btn[data-phase]");
-    if (!buttons || !buttons.length) return;
+  function setupHeaderScroll() {
+    const header = document.getElementById("site-header");
+    if (!header) return;
 
-    const els = {
-      tag: document.getElementById("telemetry-tag"),
-      cycle: document.getElementById("telemetry-cycle"),
-      tier: document.getElementById("telemetry-tier"),
-      netWorth: document.getElementById("telemetry-networth"),
-      fill: document.getElementById("telemetry-progress-fill"),
-      milestone: document.getElementById("telemetry-milestone"),
-      leverage: document.getElementById("telemetry-leverage"),
-      leverageSub: document.getElementById("telemetry-leverage-sub"),
-      macro: document.getElementById("telemetry-macro"),
-      macroSub: document.getElementById("telemetry-macro-sub"),
-      fcf: document.getElementById("telemetry-fcf"),
+    const syncHeader = () => {
+      header.classList.toggle("is-scrolled", window.scrollY > 24);
     };
+
+    syncHeader();
+    window.addEventListener("scroll", syncHeader, { passive: true });
+  }
+
+  /**
+   * Smoothly jump to the waitlist section and focus the email input from the hero CTA.
+   */
+  function setupHeroWaitlistJump() {
+    const heroCta = document.getElementById("hero-waitlist-cta");
+    const waitlistSection = document.getElementById("waitlist");
+    const emailInput = document.getElementById("waitlist-email");
+    if (!heroCta || !waitlistSection) return;
+
+    heroCta.addEventListener("click", (event) => {
+      event.preventDefault();
+      waitlistSection.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (emailInput && !emailInput.disabled) {
+        window.setTimeout(() => {
+          emailInput.focus({ preventScroll: true });
+        }, 320);
+      }
+    });
+  }
+
+  /**
+   * Enable left/right arrow keyboard navigation within a tablist.
+   */
+  function attachTablistArrowNav(buttons) {
+    buttons.forEach((btn, index) => {
+      btn.addEventListener("keydown", (event) => {
+        if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+        event.preventDefault();
+        const delta = event.key === "ArrowRight" ? 1 : -1;
+        const nextBtn = buttons[(index + delta + buttons.length) % buttons.length];
+        nextBtn.focus();
+        nextBtn.click();
+      });
+    });
+  }
+
+  /**
+   * Interactive 5-screen terminal tour using real gameplay screenshots.
+   */
+  function setupTerminalTour() {
+    const buttons = Array.from(document.querySelectorAll(".seg-btn[data-screen]"));
+    const imgEl = document.getElementById("tour-screen-img");
+    const headingEl = document.getElementById("tour-heading");
+    const copyEl = document.getElementById("tour-copy");
+    const stat1LabelEl = document.getElementById("tour-stat-1-label");
+    const stat1ValueEl = document.getElementById("tour-stat-1-value");
+    const stat2LabelEl = document.getElementById("tour-stat-2-label");
+    const stat2ValueEl = document.getElementById("tour-stat-2-value");
+
+    if (!buttons.length || !imgEl) return;
+
+    attachTablistArrowNav(buttons);
 
     buttons.forEach((btn) => {
       btn.addEventListener("click", () => {
-        const key = btn.dataset.phase;
-        const data = TELEMETRY_PHASES[key];
+        const key = btn.dataset.screen;
+        const data = TOUR_SCREENS[key];
         if (!data) return;
 
         buttons.forEach((b) => {
@@ -281,17 +414,79 @@
           b.setAttribute("aria-selected", active ? "true" : "false");
         });
 
-        if (els.tag) els.tag.textContent = data.tag;
-        if (els.cycle) els.cycle.textContent = data.cycle;
-        if (els.tier) els.tier.textContent = data.tier;
-        if (els.netWorth) els.netWorth.textContent = data.netWorth;
-        if (els.fill) els.fill.style.width = data.progress;
-        if (els.milestone) els.milestone.textContent = data.milestone;
-        if (els.leverage) els.leverage.textContent = data.leverage;
-        if (els.leverageSub) els.leverageSub.textContent = data.leverageSub;
-        if (els.macro) els.macro.textContent = data.macro;
-        if (els.macroSub) els.macroSub.textContent = data.macroSub;
-        if (els.fcf) els.fcf.textContent = data.fcf;
+        imgEl.classList.add("is-swapping");
+        imgEl.src = data.src;
+        imgEl.alt = data.alt;
+        window.setTimeout(() => {
+          imgEl.classList.remove("is-swapping");
+        }, 120);
+
+        if (headingEl) headingEl.textContent = data.heading;
+        if (copyEl) copyEl.textContent = data.copy;
+        if (stat1LabelEl) stat1LabelEl.textContent = data.stat1Label;
+        if (stat1ValueEl) stat1ValueEl.textContent = data.stat1Value;
+        if (stat2LabelEl) stat2LabelEl.textContent = data.stat2Label;
+        if (stat2ValueEl) stat2ValueEl.textContent = data.stat2Value;
+      });
+    });
+  }
+
+  /**
+   * Interactive 4-era scenario explorer synced with scenariosData.ts telemetry.
+   */
+  function setupEraExplorer() {
+    const buttons = Array.from(document.querySelectorAll(".seg-btn[data-era]"));
+    if (!buttons.length) return;
+
+    const els = {
+      title: document.getElementById("era-title"),
+      brief: document.getElementById("era-brief"),
+      inflation: document.getElementById("era-inflation"),
+      rate: document.getElementById("era-rate"),
+      oil: document.getElementById("era-oil"),
+      regime: document.getElementById("era-regime"),
+      strategyNote: document.getElementById("era-strategy-note"),
+      linePath: document.getElementById("era-line-path"),
+      areaPath: document.getElementById("era-area-path"),
+      dots: [
+        document.getElementById("era-dot-1"),
+        document.getElementById("era-dot-2"),
+        document.getElementById("era-dot-3"),
+        document.getElementById("era-dot-4"),
+      ],
+    };
+
+    attachTablistArrowNav(buttons);
+
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.dataset.era;
+        const data = ERA_SCENARIOS[key];
+        if (!data) return;
+
+        buttons.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle("is-active", active);
+          b.setAttribute("aria-selected", active ? "true" : "false");
+        });
+
+        if (els.title) els.title.textContent = data.title;
+        if (els.brief) els.brief.textContent = data.brief;
+        if (els.inflation) els.inflation.textContent = data.inflation;
+        if (els.rate) els.rate.textContent = data.rate;
+        if (els.oil) els.oil.textContent = data.oil;
+        if (els.regime) els.regime.textContent = data.regime;
+        if (els.strategyNote) els.strategyNote.textContent = data.strategyNote;
+        if (els.linePath) els.linePath.setAttribute("d", data.linePath);
+        if (els.areaPath) els.areaPath.setAttribute("d", data.areaPath);
+
+        data.dots.forEach((coords, index) => {
+          const dot = els.dots[index];
+          if (dot && Array.isArray(coords)) {
+            dot.setAttribute("cx", String(coords[0]));
+            dot.setAttribute("cy", String(coords[1]));
+          }
+        });
       });
     });
   }
@@ -343,8 +538,6 @@
 
       return false;
     } catch (_) {
-      // Strict in-app WebViews can block reading Google Apps Script's 302 redirect response
-      // even when the POST executes cleanly; retry in no-cors mode with the same text/plain payload.
       if (navigator.onLine === false) {
         return false;
       }
@@ -458,12 +651,12 @@
       platformButtons.forEach((btn) => {
         btn.disabled = true;
       });
-      submitLabel.textContent = "\u2713 Waitlist Joined";
+      submitLabel.textContent = "\u2713 Waitlist joined";
 
       const storeLabel =
         platform === "ios" ? "iOS App Store" : "Google Play (Android)";
       setStatus(
-        `You're on the Early Access waitlist for ${storeLabel}! We'll email you at launch — join our official Discord below for Closed Test invites.`,
+        `You are on the Early Access waitlist for ${storeLabel}. We will email you at launch, and you can join our official Discord below for Closed Test invites.`,
         "success"
       );
     };
@@ -512,7 +705,7 @@
         btn.disabled = true;
       });
       const originalLabel = submitLabel.textContent;
-      submitLabel.textContent = "Joining Waitlist...";
+      submitLabel.textContent = "Joining waitlist...";
 
       const payload = {
         email,
@@ -563,12 +756,11 @@
       document.getElementById("app-icon-img"),
       document.getElementById("app-icon-svg")
     );
-    bindAssetSwap(
-      document.getElementById("preview-img"),
-      document.getElementById("preview-fallback")
-    );
 
-    setupPhaseSwitcher();
+    setupHeaderScroll();
+    setupHeroWaitlistJump();
+    setupTerminalTour();
+    setupEraExplorer();
     setupDiscordCtas(detectedOS, utms);
     setupWaitlist(detectedOS, utms);
   }

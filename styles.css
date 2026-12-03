@@ -1,41 +1,42 @@
 /* ==========================================================================
-   Economy Tycoon: Zero to Trillion — Luminous Obsidian Glass Design System
-   Mobile-First Coming Soon / Early Access Waitlist & Discord Community
+   Economy Tycoon: Zero to Trillion — Graphite & Champagne Sovereign Terminal
    ========================================================================== */
 
 :root {
-  --bg-top: #05070c;
-  --bg-bottom: #07090e;
-  --glass-bg: rgba(15, 20, 30, 0.72);
-  --glass-bg-elevated: rgba(18, 25, 38, 0.86);
-  --glass-border: rgba(212, 175, 55, 0.18);
-  --glass-border-strong: rgba(212, 175, 55, 0.42);
-  --glass-highlight: rgba(245, 240, 230, 0.06);
+  --bg-canvas: #0e1014;
+  --bg-terminal: #121316;
+  --bg-surface: #1a1b20;
+  --bg-elevated: #23252c;
+  --border-subtle: #2e313a;
+  --border-gold: rgba(212, 175, 55, 0.42);
 
-  --emerald: #10b981;
-  --emerald-hover: #059669;
-  --emerald-ink: #04130d;
-  --emerald-soft: rgba(16, 185, 129, 0.14);
+  --text-primary: #f4f4f6;
+  --text-secondary: #b4b7c2;
 
-  --gold: #d4af37;
-  --gold-light: #e6c87a;
-  --gold-soft: rgba(212, 175, 55, 0.12);
+  --accent-gold: #d4af37;
+  --accent-gold-soft: rgba(212, 175, 55, 0.14);
+  --accent-emerald: #10b981;
+  --accent-emerald-hover: #059669;
+  --accent-emerald-ink: #041a12;
+  --accent-cash: #6ee7b7;
+  --accent-danger: #fca5a5;
 
   --discord-bg: rgba(88, 101, 242, 0.16);
   --discord-bg-hover: rgba(88, 101, 242, 0.26);
-  --discord-border: rgba(121, 132, 248, 0.44);
+  --discord-border: rgba(129, 140, 248, 0.48);
   --discord-ink: #eef2ff;
 
-  --cream: #f5f0e6;
-  --slate: #94a3b8;
-  --slate-dim: #64748b;
+  --font-display: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  --font-body: "DM Sans", system-ui, -apple-system, sans-serif;
 
-  --font-ui: "Bahnschrift", "Inter", system-ui, -apple-system, sans-serif;
-  --font-display: "Arial Black", "SF Pro Display", "Segoe UI", system-ui, sans-serif;
+  /* Strict 3-size body scale below hero */
+  --text-heading: clamp(1.75rem, 3.2vw, 2.5rem);
+  --text-body: 1rem;
+  --text-sm: 0.875rem;
 
-  --radius-card: 18px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --radius-control: 12px;
-  --radius-icon: 14px;
+  --radius-device: 26px;
 }
 
 *,
@@ -44,41 +45,24 @@
   box-sizing: border-box;
 }
 
-html,
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-canvas);
+}
+
 body {
   margin: 0;
   padding: 0;
-  min-height: 100%;
-  background-color: var(--bg-top);
-  color: var(--cream);
-  font-family: var(--font-ui);
+  min-height: 100dvh;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
   overflow-x: hidden;
-}
-
-body {
-  position: relative;
-  min-height: 100dvh;
-  background-image:
-    radial-gradient(ellipse 85% 42% at 50% -6%, rgba(212, 175, 55, 0.09), transparent 68%),
-    radial-gradient(ellipse 65% 38% at 88% 82%, rgba(16, 185, 129, 0.06), transparent 65%),
-    linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
-  background-attachment: fixed;
-  display: flex;
-  justify-content: center;
-}
-
-/* Subtle inline-SVG micro-grain to eliminate AMOLED dark-gradient color banding */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  opacity: 0.032;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
 }
 
 [hidden] {
@@ -97,442 +81,511 @@ body::before {
   border: 0;
 }
 
-/* Main Stage (360px Mobile-First Safe, Zero Horizontal Overflow) */
-.stage {
-  position: relative;
-  z-index: 1;
+.container {
   width: 100%;
-  max-width: 440px;
-  min-height: 100dvh;
-  padding:
-    max(clamp(12px, 2dvh, 22px), env(safe-area-inset-top))
-    16px
-    max(clamp(10px, 1.8dvh, 20px), env(safe-area-inset-bottom));
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: clamp(10px, 1.8dvh, 15px);
-  animation: stageReveal 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  max-width: 1120px;
+  margin-inline: auto;
+  padding-inline: 20px;
 }
 
-@keyframes stageReveal {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+/* ==========================================================================
+   Header (Single-line, borderless at y = 0, crisp separation on scroll)
+   ========================================================================== */
+
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  padding-block: 16px;
+  padding-top: max(16px, env(safe-area-inset-top));
+  background-color: transparent;
+  border-bottom: 1px solid transparent;
+  transition: background-color 200ms var(--ease-out), border-color 200ms var(--ease-out);
 }
 
-/* Shared Frosted Obsidian Glass Surface */
-.glass-surface {
-  background: var(--glass-bg);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid var(--glass-border);
-  box-shadow:
-    inset 0 1px 0 var(--glass-highlight),
-    0 14px 36px rgba(0, 0, 0, 0.45);
+.site-header.is-scrolled {
+  background-color: rgba(18, 19, 22, 0.9);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom-color: var(--border-subtle);
 }
 
-/* 1. Identity Header & Coming Soon Hero Banner */
-.identity {
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-}
-
-.identity-row {
+.header-inner {
   display: flex;
   align-items: center;
-  gap: 13px;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--text-primary);
+  min-width: 0;
 }
 
 .app-icon-frame {
-  flex: 0 0 56px;
-  width: 56px;
-  height: 56px;
-  border-radius: var(--radius-icon);
-  border: 1px solid rgba(212, 175, 55, 0.32);
-  background: #070b13;
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
   overflow: hidden;
-  box-shadow:
-    inset 0 1px 0 rgba(245, 240, 230, 0.12),
-    0 8px 22px rgba(0, 0, 0, 0.55);
-  display: flex;
+  border: 1px solid rgba(212, 175, 55, 0.32);
+  background-color: var(--bg-terminal);
+  display: inline-flex;
   align-items: center;
   justify-content: center;
 }
 
 .app-icon-svg,
 .app-icon-img {
-  width: 56px;
-  height: 56px;
+  width: 34px;
+  height: 34px;
   display: block;
   object-fit: cover;
 }
 
-.identity-copy {
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-}
-
-.brand-title {
-  margin: 0;
+.brand-wordmark {
   font-family: var(--font-display);
-  font-size: clamp(1.34rem, 5.8vw, 1.62rem);
-  font-weight: 900;
-  line-height: 1.04;
-  letter-spacing: -0.022em;
-  text-wrap: balance;
-  color: var(--cream);
-}
-
-.brand-subtag {
-  margin: 0;
-  font-size: 0.7rem;
+  font-size: 1.125rem;
   font-weight: 700;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--gold-light);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
 }
 
-.uvp {
-  margin: 0;
-  font-size: clamp(0.82rem, 3.4vw, 0.9rem);
-  line-height: 1.32;
-  color: var(--slate);
-  letter-spacing: 0.01em;
-}
-
-.coming-soon-banner {
+.site-nav {
   display: flex;
   align-items: center;
-  gap: 8px;
-  width: 100%;
-  padding: 6px 11px;
-  border-radius: 11px;
-  background: var(--gold-soft);
-  border: 1px solid rgba(212, 175, 55, 0.34);
-  color: var(--gold-light);
-  font-size: clamp(0.7rem, 3vw, 0.74rem);
-  font-weight: 700;
-  letter-spacing: 0.01em;
-  line-height: 1.3;
+  gap: 24px;
+  flex-shrink: 0;
 }
 
-.coming-soon-dot {
-  flex: 0 0 6px;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--emerald);
-  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+.nav-link {
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  white-space: nowrap;
+  transition: color 160ms var(--ease-out);
 }
 
-/* 2. Center Visual Proof Card */
-.proof-card {
+.nav-link:hover {
+  color: var(--text-primary);
+}
+
+/* ==========================================================================
+   Section 1: Hero (Full-bleed to y = 0, centered monumental headline + stage)
+   ========================================================================== */
+
+.hero {
   position: relative;
-  border-radius: var(--radius-card);
   overflow: hidden;
-  width: 100%;
-  background-color: #141414;
+  padding-top: calc(92px + env(safe-area-inset-top));
+  padding-bottom: 56px;
 }
 
-.preview-img {
+.hero-backdrop {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(ellipse 72% 48% at 50% 0%, rgba(212, 175, 55, 0.13), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 50% 42%, rgba(16, 185, 129, 0.08), transparent 72%),
+    linear-gradient(to right, rgba(46, 49, 58, 0.28) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(46, 49, 58, 0.28) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 72px 72px, 72px 72px;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.4) 68%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.4) 68%, transparent 100%);
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.hero-title {
+  margin: 0;
+  max-width: 16ch;
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5.8vw, 4.85rem);
+  font-weight: 700;
+  line-height: 0.96;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+  color: var(--text-primary);
+}
+
+.hero-sub {
+  margin: 20px 0 0;
+  max-width: 50ch;
+  font-size: var(--text-body);
+  color: var(--text-secondary);
+}
+
+.hero-action {
+  margin-top: 28px;
+}
+
+/* Multi-screen showcase stage */
+.hero-stage {
+  margin-top: 44px;
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 24px;
+}
+
+.device-frame {
+  margin: 0;
+  border-radius: var(--radius-device);
+  background-color: var(--bg-terminal);
+  border: 1px solid var(--border-subtle);
+  padding: 8px;
+  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.65);
+  overflow: hidden;
+}
+
+.device-frame img {
+  display: block;
   width: 100%;
   height: auto;
-  max-height: clamp(185px, 27dvh, 232px);
-  display: block;
-  object-fit: contain;
-  object-position: top center;
-  background-color: #141414;
+  border-radius: 19px;
 }
 
-.telemetry-preview {
-  padding: clamp(12px, 2dvh, 16px) 15px;
-  display: flex;
-  flex-direction: column;
-  gap: clamp(9px, 1.5dvh, 13px);
+.device-frame--center {
+  width: min(296px, 78vw);
+  border-color: var(--border-gold);
+  position: relative;
+  z-index: 2;
 }
 
-.telemetry-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
+.device-frame--side {
+  display: none;
+  width: 240px;
+  opacity: 0.78;
+  transform: translateY(18px);
 }
 
-.telemetry-tag {
-  font-size: 0.65rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  color: var(--slate);
-  text-transform: uppercase;
+/* ==========================================================================
+   Shared Sections & Typography Discipline
+   ========================================================================== */
+
+.section {
+  padding-block: 76px;
+  border-top: 1px solid var(--border-subtle);
+  scroll-margin-top: 84px;
 }
 
-.telemetry-cycle {
-  font-size: 0.64rem;
+.section-head {
+  margin-bottom: 24px;
+}
+
+.section-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-heading);
   font-weight: 700;
-  letter-spacing: 0.14em;
-  color: var(--gold-light);
-  padding: 3px 8px;
-  border-radius: 6px;
-  background: var(--gold-soft);
-  border: 1px solid rgba(212, 175, 55, 0.24);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+  color: var(--text-primary);
 }
 
-.telemetry-primary {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
-
-.telemetry-primary-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.metric-label {
-  font-size: 0.64rem;
-  font-weight: 600;
-  letter-spacing: 0.11em;
-  color: var(--slate);
-  text-transform: uppercase;
-}
-
-.tier-badge {
-  font-size: 0.62rem;
+.detail-heading {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-body);
   font-weight: 700;
-  letter-spacing: 0.09em;
-  color: var(--emerald);
-  background: var(--emerald-soft);
-  border: 1px solid rgba(16, 185, 129, 0.24);
-  padding: 2px 7px;
-  border-radius: 5px;
-  white-space: nowrap;
+  line-height: 1.35;
+  color: var(--text-primary);
 }
 
-.net-worth-figure {
-  font-size: clamp(1.75rem, 8vw, 2.2rem);
-  font-weight: 800;
-  line-height: 1.05;
-  letter-spacing: -0.025em;
-  font-variant-numeric: tabular-nums;
-  color: var(--cream);
+.detail-copy {
+  margin: 10px 0 0;
+  max-width: 60ch;
+  font-size: var(--text-body);
+  color: var(--text-secondary);
 }
 
-.progress-wrap {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  margin-top: 2px;
+/* Connected Segmented Control */
+.segmented-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  margin-bottom: 36px;
 }
 
-.progress-track {
-  width: 100%;
-  height: 6px;
-  border-radius: 999px;
-  background: rgba(245, 240, 230, 0.08);
-  overflow: hidden;
+.segmented-scroll::-webkit-scrollbar {
+  display: none;
 }
 
-.progress-fill {
-  height: 100%;
-  border-radius: 999px;
-  background: linear-gradient(90deg, var(--emerald-hover) 0%, var(--emerald) 68%, var(--gold-light) 100%);
-  transition: width 260ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.progress-scale {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 0.64rem;
-  font-variant-numeric: tabular-nums;
-  color: var(--slate-dim);
-  letter-spacing: 0.05em;
-}
-
-.progress-milestone {
-  color: var(--slate);
-  font-weight: 600;
-}
-
-.telemetry-divider {
-  height: 1px;
-  width: 100%;
-  background: linear-gradient(90deg, rgba(212, 175, 55, 0.06), rgba(212, 175, 55, 0.2), rgba(212, 175, 55, 0.06));
-}
-
-.telemetry-metrics {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-}
-
-.metric-col {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
-}
-
-.metric-col--bordered {
-  padding-left: 10px;
-  border-left: 1px solid rgba(212, 175, 55, 0.14);
-}
-
-.metric-value {
-  font-size: clamp(1.04rem, 4.3vw, 1.2rem);
-  font-weight: 700;
-  line-height: 1.15;
-  font-variant-numeric: tabular-nums;
-  color: var(--cream);
-}
-
-.metric-value--gold {
-  color: var(--gold-light);
-}
-
-.metric-sub {
-  font-size: 0.68rem;
-  color: var(--slate);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.telemetry-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-  padding-top: 8px;
-  border-top: 1px solid rgba(245, 240, 230, 0.07);
-  font-size: 0.7rem;
-  color: var(--slate);
-}
-
-.phase-switcher {
+.segmented-control {
   display: inline-flex;
   align-items: center;
+  padding: 4px;
+  border-radius: 14px;
+  background-color: var(--bg-terminal);
+  border: 1px solid var(--border-subtle);
   gap: 4px;
 }
 
-.phase-btn {
-  border: 1px solid rgba(212, 175, 55, 0.16);
-  background: rgba(5, 7, 12, 0.45);
-  color: var(--slate);
-  font-family: var(--font-ui);
-  font-size: 0.62rem;
+.seg-btn {
+  border: 1px solid transparent;
+  background-color: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
   font-weight: 600;
-  padding: 3px 6px;
-  border-radius: 6px;
+  line-height: 1.2;
+  padding: 10px 16px;
+  border-radius: 10px;
+  white-space: nowrap;
   cursor: pointer;
-  transition: border-color 140ms ease, color 140ms ease, background-color 140ms ease;
+  transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out), color 160ms var(--ease-out);
   -webkit-tap-highlight-color: transparent;
 }
 
-.phase-btn.is-active {
-  color: var(--gold-light);
-  border-color: rgba(212, 175, 55, 0.45);
-  background: rgba(212, 175, 55, 0.14);
+.seg-btn:hover {
+  color: var(--text-primary);
 }
 
-.telemetry-fcf {
-  color: var(--emerald);
+.seg-btn.is-active {
+  background-color: var(--bg-elevated);
+  border-color: var(--border-gold);
+  color: var(--accent-gold);
+}
+
+/* ==========================================================================
+   Section 2: Interactive Terminal Tour
+   ========================================================================== */
+
+.tour-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  align-items: center;
+}
+
+.tour-media {
+  display: flex;
+  justify-content: center;
+}
+
+.device-frame--tour {
+  width: min(312px, 82vw);
+  border-color: var(--border-gold);
+}
+
+.device-frame--tour img {
+  transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out);
+}
+
+.device-frame--tour img.is-swapping {
+  opacity: 0.45;
+  transform: scale(0.988);
+}
+
+.tour-detail {
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-pair {
+  margin: 28px 0 0;
+  padding-top: 24px;
+  border-top: 1px solid var(--border-subtle);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.stat-cell {
+  min-width: 0;
+}
+
+.stat-cell--divided {
+  padding-left: 20px;
+  border-left: 1px solid var(--border-subtle);
+}
+
+.stat-label {
+  display: block;
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.stat-value {
+  margin: 6px 0 0;
+  font-family: var(--font-display);
+  font-size: var(--text-heading);
   font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
-  white-space: nowrap;
+  color: var(--text-primary);
 }
 
-/* 3. Early Access Waitlist & Discord CTA Stack */
-.cta-stack {
+.stat-value--gold {
+  color: var(--accent-gold);
+}
+
+.stat-value--cash {
+  color: var(--accent-cash);
+}
+
+/* ==========================================================================
+   Section 3: Interactive Four-Era Scenario Explorer
+   ========================================================================== */
+
+.era-ledger {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 36px;
+  align-items: start;
+}
+
+.era-metrics {
+  margin: 28px 0 0;
+  padding-top: 24px;
+  border-top: 1px solid var(--border-subtle);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.era-metric-item {
+  min-width: 0;
+}
+
+.era-chart-wrap {
+  padding: 24px;
+  border-radius: 18px;
+  background-color: var(--bg-terminal);
+  border: 1px solid var(--border-subtle);
+}
+
+.era-chart-header {
   display: flex;
-  flex-direction: column;
-  gap: 10px;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 14px;
 }
 
-.waitlist-card {
-  border-radius: var(--radius-card);
-  border-color: var(--glass-border-strong);
-  background: linear-gradient(180deg, rgba(212, 175, 55, 0.06) 0%, rgba(15, 20, 30, 0.84) 100%);
-  padding: 13px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+.era-chart-note {
+  font-size: var(--text-sm);
+  color: var(--accent-cash);
+  font-weight: 500;
 }
 
-.waitlist-head {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
+.era-svg {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
-.waitlist-eyebrow {
+/* ==========================================================================
+   Section 4: Strategy Depth Ledger
+   ========================================================================== */
+
+.ledger-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+}
+
+.ledger-intro {
+  margin: 14px 0 0;
+  max-width: 40ch;
+  font-size: var(--text-body);
+  color: var(--text-secondary);
+}
+
+.ledger-list {
   margin: 0;
-  font-size: 0.66rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--gold-light);
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--border-subtle);
 }
 
-.waitlist-title {
-  margin: 0;
-  font-size: clamp(0.95rem, 4vw, 1.04rem);
-  font-weight: 700;
-  line-height: 1.25;
-  color: var(--cream);
+.ledger-row {
+  padding-block: 24px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+/* ==========================================================================
+   Section 5: Early Access Waitlist Tonal Band
+   ========================================================================== */
+
+.waitlist-section {
+  background-color: var(--bg-surface);
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  padding-block: 76px;
+  scroll-margin-top: 84px;
+}
+
+.waitlist-inner {
+  max-width: 680px;
+}
+
+.waitlist-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
 }
 
 .waitlist-form {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 14px;
 }
 
 .platform-selector {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 6px;
-  padding: 3px;
-  border-radius: 11px;
-  background: rgba(5, 7, 12, 0.65);
-  border: 1px solid rgba(245, 240, 230, 0.1);
+  padding: 4px;
+  border-radius: 12px;
+  background-color: var(--bg-terminal);
+  border: 1px solid var(--border-subtle);
 }
 
 .platform-option {
-  height: 34px;
-  padding: 0 8px;
-  border-radius: 8px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 9px;
   border: 1px solid transparent;
-  background: transparent;
-  color: var(--slate);
-  font-family: var(--font-ui);
-  font-size: 0.78rem;
+  background-color: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
   font-weight: 600;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: 8px;
   cursor: pointer;
   white-space: nowrap;
-  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+  transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out), color 160ms var(--ease-out);
   -webkit-tap-highlight-color: transparent;
 }
 
 .platform-option.is-selected {
-  background: rgba(212, 175, 55, 0.16);
-  border-color: rgba(212, 175, 55, 0.42);
-  color: var(--gold-light);
+  background-color: var(--accent-gold-soft);
+  border-color: var(--border-gold);
+  color: var(--accent-gold);
 }
 
 .platform-option:disabled {
@@ -544,56 +597,60 @@ body::before {
   flex-shrink: 0;
 }
 
+.waitlist-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
 .waitlist-input {
   width: 100%;
   min-width: 0;
-  height: 44px;
-  padding: 0 13px;
+  min-height: 50px;
+  padding: 12px 16px;
   border-radius: var(--radius-control);
-  border: 1px solid rgba(245, 240, 230, 0.14);
-  background: rgba(5, 7, 12, 0.74);
-  color: var(--cream);
-  font-family: var(--font-ui);
-  font-size: 0.88rem;
-  transition: border-color 150ms ease, background-color 150ms ease;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-terminal);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  transition: border-color 160ms var(--ease-out), background-color 160ms var(--ease-out);
 }
 
 .waitlist-input::placeholder {
-  color: var(--slate);
+  color: var(--text-secondary);
 }
 
 .waitlist-input:focus {
-  border-color: rgba(212, 175, 55, 0.58);
-  background: rgba(5, 7, 12, 0.9);
+  border-color: var(--accent-gold);
+  background-color: var(--bg-canvas);
 }
 
 .waitlist-input--invalid {
-  border-color: rgba(252, 165, 165, 0.72) !important;
+  border-color: var(--accent-danger) !important;
 }
 
 .waitlist-input:disabled {
-  opacity: 0.6;
+  opacity: 0.65;
 }
 
 /* Buttons */
 .btn {
-  position: relative;
-  overflow: hidden;
-  width: 100%;
-  min-height: 46px;
-  padding: 11px 16px;
-  border-radius: var(--radius-control);
-  font-family: var(--font-ui);
-  font-size: 0.94rem;
-  font-weight: 700;
-  letter-spacing: 0.01em;
-  text-decoration: none;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 10px;
+  min-height: 50px;
+  padding: 12px 24px;
+  border-radius: var(--radius-control);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  font-weight: 700;
+  white-space: nowrap;
+  text-decoration: none;
   cursor: pointer;
-  transition: background-color 160ms ease, border-color 160ms ease, transform 120ms ease, box-shadow 160ms ease, opacity 150ms ease;
+  border: 1px solid transparent;
+  transition: background-color 180ms var(--ease-out), border-color 180ms var(--ease-out), transform 140ms var(--ease-out), opacity 160ms var(--ease-out);
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -601,53 +658,14 @@ body::before {
   transform: translateY(1px);
 }
 
-.btn:focus-visible,
-.waitlist-input:focus-visible,
-.platform-option:focus-visible,
-.phase-btn:focus-visible {
-  outline: 2px solid var(--gold-light);
-  outline-offset: 2px;
-}
-
 .btn-primary {
-  min-height: 48px;
-  background-color: var(--emerald);
-  color: var(--emerald-ink);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.3),
-    0 10px 26px rgba(16, 185, 129, 0.22);
-}
-
-/* Subtle single specular sheen sweep to draw first-second attention */
-.btn-primary::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: -120%;
-  width: 65%;
-  height: 100%;
-  background: linear-gradient(
-    110deg,
-    transparent 0%,
-    rgba(255, 255, 255, 0.24) 50%,
-    transparent 100%
-  );
-  pointer-events: none;
-  animation: ctaSheen 1100ms ease-out 450ms 1 both;
-}
-
-@keyframes ctaSheen {
-  to {
-    left: 145%;
-  }
+  background-color: var(--accent-emerald);
+  color: var(--accent-emerald-ink);
+  border-color: rgba(255, 255, 255, 0.16);
 }
 
 .btn-primary:hover:not(:disabled) {
-  background-color: var(--emerald-hover);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.2),
-    0 12px 28px rgba(5, 150, 105, 0.28);
+  background-color: var(--accent-emerald-hover);
 }
 
 .btn-primary:disabled {
@@ -659,164 +677,214 @@ body::before {
   display: none;
 }
 
+.btn-discord {
+  background-color: var(--discord-bg);
+  border-color: var(--discord-border);
+  color: var(--discord-ink);
+}
+
+.btn-discord:hover {
+  background-color: var(--discord-bg-hover);
+  border-color: rgba(165, 180, 252, 0.75);
+}
+
 .btn-arrow {
   display: inline-block;
-  font-weight: 800;
-  transition: transform 160ms ease;
+  transition: transform 160ms var(--ease-out);
 }
 
 .btn:hover:not(:disabled) .btn-arrow {
   transform: translateX(3px);
 }
 
-/* Inline Waitlist Status & Success Confirmation */
-.waitlist-status {
-  border-radius: 11px;
-  padding: 9px 11px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.waitlist-status--success {
-  background: rgba(16, 185, 129, 0.1);
-  border: 1px solid rgba(16, 185, 129, 0.34);
-}
-
-.waitlist-status--error {
-  background: rgba(248, 113, 113, 0.1);
-  border: 1px solid rgba(252, 165, 165, 0.34);
-}
-
-.waitlist-status-text {
-  margin: 0;
-  font-size: 0.78rem;
-  line-height: 1.4;
-}
-
-.waitlist-status--success .waitlist-status-text {
-  color: #6ee7b7;
-}
-
-.waitlist-status--error .waitlist-status-text {
-  color: #fca5a5;
-}
-
-.btn-discord-inline {
-  min-height: 40px;
-  padding: 8px 12px;
-  font-size: 0.82rem;
-  background: var(--discord-bg);
-  border: 1px solid var(--discord-border);
-  color: var(--discord-ink);
-}
-
-.btn-discord-inline:hover {
-  background: var(--discord-bg-hover);
-}
-
-/* Secondary Card: Official Discord Community CTA */
-.discord-card {
-  border-radius: 16px;
-  padding: 11px 13px;
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-  background: linear-gradient(180deg, rgba(88, 101, 242, 0.08) 0%, rgba(15, 20, 30, 0.78) 100%);
-  border-color: rgba(121, 132, 248, 0.28);
-}
-
-.btn-discord {
-  min-height: 44px;
-  background: var(--discord-bg);
-  border: 1px solid var(--discord-border);
-  color: var(--discord-ink);
-  font-size: 0.9rem;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
-}
-
-.btn-discord:hover {
-  background: var(--discord-bg-hover);
-  border-color: rgba(165, 180, 252, 0.62);
-}
-
 .discord-icon {
   flex-shrink: 0;
 }
 
-.discord-benefit {
+.btn:focus-visible,
+.waitlist-input:focus-visible,
+.platform-option:focus-visible,
+.seg-btn:focus-visible,
+.nav-link:focus-visible,
+.brand-link:focus-visible {
+  outline: 2px solid var(--accent-gold);
+  outline-offset: 2px;
+}
+
+/* Inline Waitlist Status */
+.waitlist-status {
+  border-radius: var(--radius-control);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.waitlist-status--success {
+  background-color: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(110, 231, 183, 0.36);
+}
+
+.waitlist-status--error {
+  background-color: rgba(224, 122, 122, 0.1);
+  border: 1px solid rgba(252, 165, 165, 0.42);
+}
+
+.waitlist-status-text {
   margin: 0;
-  text-align: center;
-  font-size: 0.72rem;
-  line-height: 1.35;
-  color: var(--slate);
+  font-size: var(--text-sm);
+  line-height: 1.5;
 }
 
-/* 4. Compact Footer */
-.page-footer {
-  text-align: center;
+.waitlist-status--success .waitlist-status-text {
+  color: var(--accent-cash);
 }
 
-.page-footer p {
+.waitlist-status--error .waitlist-status-text {
+  color: var(--accent-danger);
+}
+
+/* ==========================================================================
+   Section 6: Community Band & Footer
+   ========================================================================== */
+
+.community-section {
+  border-top: 0;
+}
+
+.community-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+.community-action {
+  flex-shrink: 0;
+}
+
+.site-footer {
+  border-top: 1px solid var(--border-subtle);
+  padding-block: 28px;
+  padding-bottom: max(28px, env(safe-area-inset-bottom));
+}
+
+.footer-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.footer-brand,
+.footer-note {
   margin: 0;
-  font-size: 0.68rem;
-  line-height: 1.35;
-  color: var(--slate-dim);
-  letter-spacing: 0.01em;
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
 }
 
-/* Ultra-Compact Mobile Viewport Safeguard (e.g. In-App Browsers <= 670px tall) */
-@media (max-height: 670px) {
-  .stage {
-    gap: 8px;
-    padding-top: 9px;
-    padding-bottom: 9px;
-  }
-
-  .preview-img {
-    max-height: 175px;
-  }
-
-  .telemetry-preview {
-    padding: 11px 13px;
-    gap: 7px;
-  }
-
-  .net-worth-figure {
-    font-size: 1.65rem;
-  }
-
-  .waitlist-card {
-    padding: 11px;
-    gap: 8px;
-  }
-
-  .btn-primary {
-    min-height: 44px;
-  }
+.footer-brand {
+  color: var(--text-primary);
+  font-weight: 600;
 }
 
-/* Desktop Centering Polish */
-@media (min-width: 540px) {
-  .stage {
-    justify-content: center;
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+
+@media (max-width: 480px) {
+  .header-inner {
     gap: 12px;
-    padding-top: 16px;
-    padding-bottom: 16px;
+  }
+
+  .site-nav {
+    gap: 16px;
+  }
+
+  .nav-link--hide-mobile {
+    display: none;
+  }
+
+  .platform-selector {
+    grid-template-columns: 1fr;
   }
 }
 
-/* Accessibility: Respect Reduced Motion */
-@media (prefers-reduced-motion: reduce) {
-  .stage,
-  .btn-primary::after {
-    animation: none;
+@media (min-width: 768px) {
+  .hero {
+    padding-top: 124px;
+    padding-bottom: 72px;
   }
 
+  .device-frame--side {
+    display: block;
+  }
+
+  .tour-grid {
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    gap: 56px;
+  }
+
+  .era-ledger {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 48px;
+    align-items: center;
+  }
+
+  .ledger-grid {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: 56px;
+    align-items: start;
+  }
+
+  .ledger-lead {
+    position: sticky;
+    top: 96px;
+  }
+
+  .waitlist-fields {
+    flex-direction: row;
+    align-items: stretch;
+  }
+
+  .waitlist-input {
+    flex: 1 1 auto;
+  }
+
+  .waitlist-fields .btn-primary {
+    flex: 0 0 auto;
+  }
+
+  .community-inner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .footer-inner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+/* ==========================================================================
+   Accessibility: Reduced Motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .site-header,
+  .nav-link,
+  .seg-btn,
+  .device-frame--tour img,
+  .platform-option,
+  .waitlist-input,
   .btn,
-  .btn-arrow,
-  .progress-fill,
-  .platform-option {
+  .btn-arrow {
     transition: none;
   }
 }
