@@ -16,50 +16,93 @@
 
   const config = Object.assign({}, DEFAULT_CONFIG, window.ZTT_CONFIG || {});
 
+  const WORLD_SHOWCASE = {
+    citadel: {
+      src: "./assets/diorama-citadel.webp",
+      alt: "Sovereign Citadel 3D headquarters rising over a $222.58 billion metropolis",
+      heading: "Nine stages of architectural ascent",
+      copy: "Orbit freely around a living tabletop city as your central headquarters evolves across nine handcrafted 3D citadel stages, surrounded by golden-hour reflections, street traffic, and glowing executive windows.",
+      stat1Label: "HQ progression",
+      stat1Value: "9 GLB stages",
+      stat2Label: "Skyline goal",
+      stat2Value: "$1.00T citadel",
+    },
+    sectors: {
+      src: "./assets/diorama-skyline.webp",
+      alt: "Sunlit 3D city skyline displaying corporate sector towers, cargo vault, refinery, and fountains",
+      heading: "Twenty sculpted corporate landmarks",
+      copy: "Grow four distinct industries across five architectural tiers each: E-Commerce Air-Cargo Vaults, AI and Cloud Compute Campuses, Clean Energy Hydrogen Refineries, and Semiconductor Photonics Foundries.",
+      stat1Label: "Industrial assets",
+      stat1Value: "4 sectors x 5 tiers",
+      stat2Label: "Interactive city",
+      stat2Value: "Orbit and tap",
+    },
+    realestate: {
+      src: "./assets/diorama-realestate.webp",
+      alt: "Live 3D city skyline showcasing six tiers of sovereign real estate landmarks and waterfront logistics",
+      heading: "Six tiers of sovereign property",
+      copy: "Acquire starter apartments, retail plazas, metro skyscrapers, global port logistics hubs, sovereign REIT complexes, and sovereign corridors using cash or 25% down bank mortgages.",
+      stat1Label: "Property portfolio",
+      stat1Value: "6 landmark tiers",
+      stat2Label: "Financing",
+      stat2Value: "Cash or 25% down",
+    },
+    atmosphere: {
+      src: "./assets/diorama-crisis-storm.webp",
+      alt: "Dark Crisis Storm 3D metropolis with rain streaks, storm clouds, and glowing executive skyscrapers",
+      heading: "Five themes from sunlit ivory to crisis storm",
+      copy: "Switch seamlessly between Warm Ivory and Emerald daylight, Graphite and Champagne dark mode, Obsidian and Mint, Periwinkle and Indigo, and Wall Street Alabaster with reactive macro lighting.",
+      stat1Label: "Visual modes",
+      stat1Value: "5 curated themes",
+      stat2Label: "Weather mood",
+      stat2Value: "Live macro sync",
+    },
+  };
+
   const TOUR_SCREENS = {
-    macro: {
-      src: "./assets/screen-macro.webp",
-      alt: "Global Macro Pulse, central bank forecast, and executive contract progress",
-      heading: "Read rates, inflation, and policy catalysts",
-      copy: "Monitor central bank rate odds, energy costs, and breaking economic headlines at 1D, 1W, or 1M pacing with smart auto-pause before shocks reprice your portfolio.",
+    diorama: {
+      src: "./assets/screen-3d-diorama.webp",
+      alt: "Live 3D city diorama empire worth $27.66 billion with floating wealth HUD and contracts",
+      heading: "Command your empire directly from the 3D map",
+      copy: "Drag to orbit, tap any building on the island, track inflation and central bank rates in floating pills, and pull up executive sheets for contracts, markets, and balance sheet actions.",
       stat1Label: "Time pacing",
       stat1Value: "1D, 1W, 1M",
-      stat2Label: "Macro regimes",
-      stat2Value: "Bullish to Crisis",
-    },
-    markets: {
-      src: "./assets/screen-markets.webp",
-      alt: "Liquid markets screen showing Gold, Global Index ETF, 24-tick trend sparkline, and Auto-Invest Bot",
-      heading: "Trade five liquid asset classes with DCA automation",
-      copy: "Allocate buying power across Gold, Global Index ETF, Gov Bonds, Crude Oil, and Bitcoin. Unlock the Auto-Invest Bot at $25,000 net worth with automatic crisis protection.",
-      stat1Label: "Liquid assets",
-      stat1Value: "5 asset classes",
-      stat2Label: "Price history",
-      stat2Value: "24-tick sparklines",
+      stat2Label: "Handcrafted 3D",
+      stat2Value: "38 GLB models",
     },
     ipo: {
-      src: "./assets/screen-ipo.webp",
-      alt: "AI and Cloud Software Corp public IPO valuation, C-Suite hires, and R&D reinvestment",
+      src: "./assets/screen-3d-ipo.webp",
+      alt: "Corporate IPO launch, C-Suite executives, and 50% R&D reinvestment in Zero to Trillion 3D",
       heading: "Scale Tier 1 to Tier 5 and launch your IPO",
-      copy: "Grow private ventures into Global Titans, cross $25M enterprise value to float 20% equity at 18x to 35x public multiples, and appoint CTO, COO, and CFO leadership.",
+      copy: "Grow private ventures into Global Titans, cross $25M enterprise value to float 20% equity at 18x to 35x public multiples, appoint CTO, COO, and CFO leaders, and reinvest 50% of profits into R&D.",
       stat1Label: "Public multiples",
       stat1Value: "18.0x to 35.0x",
       stat2Label: "Majority control",
       stat2Value: "51% equity floor",
     },
     sbloc: {
-      src: "./assets/screen-sbloc.webp",
-      alt: "Equity-Backed Credit Line SBLOC showing 35% LTV health gauge and -35% crash stress test",
+      src: "./assets/screen-3d-sbloc.webp",
+      alt: "Equity-Backed Credit Line SBLOC showing 33.8% LTV health gauge and -35% crash stress test",
       heading: "Borrow against public stock and stress-test margin risk",
-      copy: "Draw an SBLOC credit line up to 40% LTV without selling shares. Simulate -20% market corrections and -35% crashes before defending against 65% margin calls.",
+      copy: "Draw an SBLOC credit line up to 40% LTV without selling shares. Simulate -20% market corrections and -35% crashes before defending against the 65% margin call trigger.",
       stat1Label: "Max initial draw",
       stat1Value: "40% LTV cap",
       stat2Label: "Margin defense",
       stat2Value: "30-day grace window",
     },
+    crisis: {
+      src: "./assets/screen-3d-crisis.webp",
+      alt: "Dark Crisis Storm Breaking Macro News screen showing Rogue AI Flash Crash and executive choices",
+      heading: "Buy the crash or hold cash during macro shocks",
+      copy: "Breaking events automatically pause the clock so you can weigh real-world impacts across equities, gold, bonds, oil, and crypto before committing to high-stakes executive dilemmas.",
+      stat1Label: "Macro shocks",
+      stat1Value: "66 events",
+      stat2Label: "Executive choices",
+      stat2Value: "12 dilemmas",
+    },
     sovereign: {
-      src: "./assets/screen-sovereign.webp",
-      alt: "Sovereign Control Room tracking $1.05T net worth, Global Wealth Index rank #1, and Legacy claim",
+      src: "./assets/screen-3d-sovereign.webp",
+      alt: "Sovereign Control Room tracking $222.58 billion progress toward $1 trillion Hegemon",
       heading: "Command the Sovereign Control Room at $1 trillion",
       copy: "Climb past 25 global rivals on the Global Wealth Index, lobby central bank policy at $1 billion, mint verified Milestone Certificates, and claim Legacy Prestige.",
       stat1Label: "Endgame goal",
@@ -386,7 +429,53 @@
   }
 
   /**
-   * Interactive 5-screen terminal tour using real gameplay screenshots.
+   * Living 3D City Showcase switcher (#world).
+   */
+  function setupWorldShowcase() {
+    const buttons = Array.from(document.querySelectorAll(".seg-btn[data-world]"));
+    const imgEl = document.getElementById("world-img");
+    const headingEl = document.getElementById("world-heading");
+    const copyEl = document.getElementById("world-copy");
+    const stat1LabelEl = document.getElementById("world-stat-1-label");
+    const stat1ValueEl = document.getElementById("world-stat-1-value");
+    const stat2LabelEl = document.getElementById("world-stat-2-label");
+    const stat2ValueEl = document.getElementById("world-stat-2-value");
+
+    if (!buttons.length || !imgEl) return;
+
+    attachTablistArrowNav(buttons);
+
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.dataset.world;
+        const data = WORLD_SHOWCASE[key];
+        if (!data) return;
+
+        buttons.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle("is-active", active);
+          b.setAttribute("aria-selected", active ? "true" : "false");
+        });
+
+        imgEl.classList.add("is-swapping");
+        imgEl.src = data.src;
+        imgEl.alt = data.alt;
+        window.setTimeout(() => {
+          imgEl.classList.remove("is-swapping");
+        }, 120);
+
+        if (headingEl) headingEl.textContent = data.heading;
+        if (copyEl) copyEl.textContent = data.copy;
+        if (stat1LabelEl) stat1LabelEl.textContent = data.stat1Label;
+        if (stat1ValueEl) stat1ValueEl.textContent = data.stat1Value;
+        if (stat2LabelEl) stat2LabelEl.textContent = data.stat2Label;
+        if (stat2ValueEl) stat2ValueEl.textContent = data.stat2Value;
+      });
+    });
+  }
+
+  /**
+   * Interactive 5-screen 3D terminal tour.
    */
   function setupTerminalTour() {
     const buttons = Array.from(document.querySelectorAll(".seg-btn[data-screen]"));
@@ -817,6 +906,7 @@
 
     setupHeaderScroll();
     setupHeroWaitlistJump();
+    setupWorldShowcase();
     setupTerminalTour();
     setupEraExplorer();
     setupCopyPitch();

@@ -1,41 +1,57 @@
 /* ==========================================================================
-   Economy Tycoon: Zero to Trillion — Graphite & Champagne Sovereign Terminal
+   Economy Tycoon: Zero to Trillion 3D
+   Imperial Architectural Studio & Sovereign Ledger Design System
+   Light-First Warm Ivory & Deep Royal Imperial Emerald + Dark Crisis Band
    ========================================================================== */
 
 :root {
-  --bg-canvas: #0e1014;
-  --bg-terminal: #121316;
-  --bg-surface: #1a1b20;
-  --bg-elevated: #23252c;
-  --border-subtle: #2e313a;
-  --border-gold: rgba(212, 175, 55, 0.42);
+  /* Light Studio Surfaces (default game theme: warm-ivory-emerald) */
+  --bg-canvas: #f3ead8;
+  --bg-surface: #fbf9f4;
+  --bg-elevated: #efe7d7;
+  --border-subtle: #ded3be;
+  --border-gold: rgba(166, 122, 22, 0.44);
 
-  --text-primary: #f4f4f6;
-  --text-secondary: #b4b7c2;
+  --text-primary: #132a20;
+  --text-secondary: #3d5448;
 
-  --accent-gold: #d4af37;
-  --accent-gold-soft: rgba(212, 175, 55, 0.14);
-  --accent-emerald: #10b981;
-  --accent-emerald-hover: #059669;
-  --accent-emerald-ink: #041a12;
-  --accent-cash: #6ee7b7;
-  --accent-danger: #fca5a5;
+  --accent-emerald: #146c43;
+  --accent-emerald-hover: #0f5333;
+  --accent-emerald-ink: #fbf9f4;
+  --accent-emerald-soft: rgba(20, 108, 67, 0.11);
 
-  --discord-bg: rgba(88, 101, 242, 0.16);
-  --discord-bg-hover: rgba(88, 101, 242, 0.26);
-  --discord-border: rgba(129, 140, 248, 0.48);
+  --accent-gold: #8c6309;
+  --accent-gold-soft: rgba(166, 122, 22, 0.13);
+  --accent-danger: #a83c17;
+
+  /* Dark Imperial Storm Contrast Band (feature graphic & crisis mode parity) */
+  --band-bg: #0f1b16;
+  --band-surface: #15241e;
+  --band-elevated: #1c2f27;
+  --band-border: rgba(212, 175, 55, 0.26);
+  --band-border-subtle: rgba(245, 241, 232, 0.12);
+  --band-text-primary: #f5f1e8;
+  --band-text-secondary: #b9c5be;
+  --band-gold: #d4af37;
+  --band-gold-soft: rgba(212, 175, 55, 0.16);
+  --band-cash: #6ee7b7;
+
+  --discord-bg: rgba(88, 101, 242, 0.2);
+  --discord-bg-hover: rgba(88, 101, 242, 0.32);
+  --discord-border: rgba(129, 140, 248, 0.56);
   --discord-ink: #eef2ff;
 
-  --font-display: "Space Grotesk", system-ui, -apple-system, sans-serif;
-  --font-body: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-display: "Outfit", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
 
   /* Strict 3-size body scale below hero */
-  --text-heading: clamp(1.75rem, 3.2vw, 2.5rem);
+  --text-heading: clamp(1.75rem, 3.1vw, 2.45rem);
   --text-body: 1rem;
   --text-sm: 0.875rem;
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --radius-control: 12px;
+  --radius-panel: 18px;
   --radius-device: 26px;
 }
 
@@ -58,7 +74,7 @@ body {
   color: var(--text-primary);
   font-family: var(--font-body);
   font-size: var(--text-body);
-  line-height: 1.55;
+  line-height: 1.58;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -89,7 +105,7 @@ body {
 }
 
 /* ==========================================================================
-   Header (Single-line, borderless at y = 0, crisp separation on scroll)
+   Header (Single-line, borderless at y = 0, frosted ivory separation on scroll)
    ========================================================================== */
 
 .site-header {
@@ -98,15 +114,15 @@ body {
   left: 0;
   right: 0;
   z-index: 40;
-  padding-block: 16px;
-  padding-top: max(16px, env(safe-area-inset-top));
+  padding-block: 14px;
+  padding-top: max(14px, env(safe-area-inset-top));
   background-color: transparent;
   border-bottom: 1px solid transparent;
   transition: background-color 200ms var(--ease-out), border-color 200ms var(--ease-out);
 }
 
 .site-header.is-scrolled {
-  background-color: rgba(18, 19, 22, 0.9);
+  background-color: rgba(243, 234, 216, 0.92);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom-color: var(--border-subtle);
@@ -129,13 +145,13 @@ body {
 }
 
 .app-icon-frame {
-  flex: 0 0 34px;
-  width: 34px;
-  height: 34px;
-  border-radius: 9px;
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
   overflow: hidden;
-  border: 1px solid rgba(212, 175, 55, 0.32);
-  background-color: var(--bg-terminal);
+  border: 1px solid var(--border-gold);
+  background-color: var(--bg-surface);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -143,8 +159,8 @@ body {
 
 .app-icon-svg,
 .app-icon-img {
-  width: 34px;
-  height: 34px;
+  width: 36px;
+  height: 36px;
   display: block;
   object-fit: cover;
 }
@@ -152,8 +168,9 @@ body {
 .brand-wordmark {
   font-family: var(--font-display);
   font-size: 1.125rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1;
   white-space: nowrap;
 }
 
@@ -178,14 +195,15 @@ body {
 }
 
 /* ==========================================================================
-   Section 1: Hero (Full-bleed to y = 0, centered monumental headline + stage)
+   Section 1: Hero (Full-bleed Warm Ivory Studio to y = 0 + 3D Stage)
    ========================================================================== */
 
 .hero {
   position: relative;
   overflow: hidden;
-  padding-top: calc(92px + env(safe-area-inset-top));
+  padding-top: calc(96px + env(safe-area-inset-top));
   padding-bottom: 56px;
+  background-color: var(--bg-canvas);
 }
 
 .hero-backdrop {
@@ -193,13 +211,13 @@ body {
   inset: 0;
   pointer-events: none;
   background-image:
-    radial-gradient(ellipse 72% 48% at 50% 0%, rgba(212, 175, 55, 0.13), transparent 70%),
-    radial-gradient(ellipse 50% 40% at 50% 42%, rgba(16, 185, 129, 0.08), transparent 72%),
-    linear-gradient(to right, rgba(46, 49, 58, 0.28) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(46, 49, 58, 0.28) 1px, transparent 1px);
+    radial-gradient(ellipse 75% 50% at 50% 0%, rgba(212, 175, 55, 0.2), transparent 72%),
+    radial-gradient(ellipse 55% 42% at 50% 58%, rgba(20, 108, 67, 0.08), transparent 74%),
+    linear-gradient(to right, rgba(19, 42, 32, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(19, 42, 32, 0.055) 1px, transparent 1px);
   background-size: 100% 100%, 100% 100%, 72px 72px, 72px 72px;
-  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.4) 68%, transparent 100%);
-  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.4) 68%, transparent 100%);
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.45) 70%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.45) 70%, transparent 100%);
 }
 
 .hero-inner {
@@ -213,19 +231,20 @@ body {
 
 .hero-title {
   margin: 0;
-  max-width: 16ch;
+  max-width: 17ch;
   font-family: var(--font-display);
-  font-size: clamp(2.5rem, 5.8vw, 4.85rem);
-  font-weight: 700;
-  line-height: 0.96;
-  letter-spacing: -0.04em;
+  font-size: clamp(2.25rem, 5.1vw, 4.15rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  font-variant-numeric: lining-nums tabular-nums;
   text-wrap: balance;
   color: var(--text-primary);
 }
 
 .hero-sub {
   margin: 20px 0 0;
-  max-width: 50ch;
+  max-width: 52ch;
   font-size: var(--text-body);
   color: var(--text-secondary);
 }
@@ -234,7 +253,7 @@ body {
   margin-top: 28px;
 }
 
-/* Multi-screen showcase stage */
+/* Multi-screen real 3D showcase stage */
 .hero-stage {
   margin-top: 44px;
   width: 100%;
@@ -247,10 +266,10 @@ body {
 .device-frame {
   margin: 0;
   border-radius: var(--radius-device);
-  background-color: var(--bg-terminal);
-  border: 1px solid var(--border-subtle);
+  background-color: #132a20;
+  border: 1px solid rgba(19, 42, 32, 0.25);
   padding: 8px;
-  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.65);
+  box-shadow: 0 26px 56px rgba(19, 42, 32, 0.2);
   overflow: hidden;
 }
 
@@ -264,6 +283,7 @@ body {
 .device-frame--center {
   width: min(296px, 78vw);
   border-color: var(--border-gold);
+  box-shadow: 0 32px 68px rgba(19, 42, 32, 0.26);
   position: relative;
   z-index: 2;
 }
@@ -271,20 +291,35 @@ body {
 .device-frame--side {
   display: none;
   width: 240px;
-  opacity: 0.78;
-  transform: translateY(18px);
+  opacity: 0.9;
+  transform: translateY(20px);
 }
 
 /* ==========================================================================
-   Shared Sections & Typography Discipline
+   Shared Sections & Anchor Offsets
    ========================================================================== */
 
 .section {
-  padding-block: 76px;
+  padding-block: 80px;
   border-top: 1px solid var(--border-subtle);
   scroll-margin-top: 84px;
 }
 
+.section--surface {
+  background-color: var(--bg-surface);
+}
+
+.section--canvas {
+  background-color: var(--bg-canvas);
+}
+
+.band-dark {
+  background-color: var(--band-bg);
+  color: var(--band-text-primary);
+  border-top-color: var(--band-border);
+}
+
+#world,
 #terminal,
 #eras,
 #waitlist,
@@ -302,20 +337,28 @@ body {
   margin: 0;
   font-family: var(--font-display);
   font-size: var(--text-heading);
-  font-weight: 700;
-  line-height: 1.08;
-  letter-spacing: -0.03em;
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
   text-wrap: balance;
   color: var(--text-primary);
 }
 
+.band-dark .section-title {
+  color: var(--band-text-primary);
+}
+
 .detail-heading {
   margin: 0;
-  font-family: var(--font-display);
+  font-family: var(--font-body);
   font-size: var(--text-body);
   font-weight: 700;
-  line-height: 1.35;
+  line-height: 1.38;
   color: var(--text-primary);
+}
+
+.band-dark .detail-heading {
+  color: var(--band-text-primary);
 }
 
 .detail-copy {
@@ -323,6 +366,10 @@ body {
   max-width: 60ch;
   font-size: var(--text-body);
   color: var(--text-secondary);
+}
+
+.band-dark .detail-copy {
+  color: var(--band-text-secondary);
 }
 
 /* Connected Segmented Control */
@@ -342,9 +389,14 @@ body {
   align-items: center;
   padding: 4px;
   border-radius: 14px;
-  background-color: var(--bg-terminal);
+  background-color: var(--bg-elevated);
   border: 1px solid var(--border-subtle);
   gap: 4px;
+}
+
+.band-dark .segmented-control {
+  background-color: var(--band-surface);
+  border-color: var(--band-border-subtle);
 }
 
 .seg-btn {
@@ -368,13 +420,61 @@ body {
 }
 
 .seg-btn.is-active {
-  background-color: var(--bg-elevated);
+  background-color: var(--bg-surface);
   border-color: var(--border-gold);
-  color: var(--accent-gold);
+  color: var(--accent-emerald);
+}
+
+.band-dark .seg-btn {
+  color: var(--band-text-secondary);
+}
+
+.band-dark .seg-btn:hover {
+  color: var(--band-text-primary);
+}
+
+.band-dark .seg-btn.is-active {
+  background-color: var(--band-elevated);
+  border-color: var(--band-border);
+  color: var(--band-gold);
 }
 
 /* ==========================================================================
-   Section 2: Interactive Terminal Tour
+   Section 2: Living 3D City Showcase (#world)
+   ========================================================================== */
+
+.world-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  align-items: center;
+}
+
+.world-frame {
+  margin: 0;
+  border-radius: var(--radius-panel);
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-canvas);
+  box-shadow: 0 22px 48px rgba(19, 42, 32, 0.12);
+}
+
+.world-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out);
+}
+
+.world-frame img.is-swapping {
+  opacity: 0.5;
+  transform: scale(0.99);
+}
+
+/* ==========================================================================
+   Section 3: Interactive Terminal Tour (#terminal)
    ========================================================================== */
 
 .tour-grid {
@@ -390,7 +490,7 @@ body {
 }
 
 .device-frame--tour {
-  width: min(312px, 82vw);
+  width: min(308px, 82vw);
   border-color: var(--border-gold);
 }
 
@@ -433,27 +533,43 @@ body {
   font-weight: 500;
 }
 
+.band-dark .stat-label {
+  color: var(--band-text-secondary);
+}
+
 .stat-value {
   margin: 6px 0 0;
-  font-family: var(--font-display);
-  font-size: var(--text-heading);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
   font-weight: 700;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  font-variant-numeric: tabular-nums lining-nums;
   color: var(--text-primary);
+}
+
+.stat-value--emerald {
+  color: var(--accent-emerald);
 }
 
 .stat-value--gold {
   color: var(--accent-gold);
 }
 
-.stat-value--cash {
-  color: var(--accent-cash);
+.band-dark .stat-value {
+  color: var(--band-text-primary);
+}
+
+.band-dark .stat-value--gold {
+  color: var(--band-gold);
+}
+
+.band-dark .stat-value--cash {
+  color: var(--band-cash);
 }
 
 /* ==========================================================================
-   Section 3: Interactive Four-Era Scenario Explorer
+   Section 4: Four Historic Eras (#eras — Dark Imperial Storm Contrast Band)
    ========================================================================== */
 
 .era-ledger {
@@ -466,7 +582,7 @@ body {
 .era-metrics {
   margin: 28px 0 0;
   padding-top: 24px;
-  border-top: 1px solid var(--border-subtle);
+  border-top: 1px solid var(--band-border-subtle);
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 20px;
@@ -478,9 +594,9 @@ body {
 
 .era-chart-wrap {
   padding: 24px;
-  border-radius: 18px;
-  background-color: var(--bg-terminal);
-  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-panel);
+  background-color: var(--band-surface);
+  border: 1px solid var(--band-border);
 }
 
 .era-chart-header {
@@ -494,7 +610,7 @@ body {
 
 .era-chart-note {
   font-size: var(--text-sm);
-  color: var(--accent-cash);
+  color: var(--band-cash);
   font-weight: 500;
 }
 
@@ -505,7 +621,7 @@ body {
 }
 
 /* ==========================================================================
-   Section 4: Strategy Depth Ledger
+   Section 5: Strategy Depth Ledger
    ========================================================================== */
 
 .ledger-grid {
@@ -534,15 +650,13 @@ body {
 }
 
 /* ==========================================================================
-   Section 5: Early Access Waitlist Tonal Band
+   Section 6: Early Access Waitlist Tonal Band (#waitlist)
    ========================================================================== */
 
 .waitlist-section {
-  background-color: var(--bg-surface);
+  background-color: var(--bg-elevated);
   border-top: 1px solid var(--border-subtle);
-  border-bottom: 1px solid var(--border-subtle);
-  padding-block: 76px;
-  scroll-margin-top: 84px;
+  padding-block: 80px;
 }
 
 .waitlist-inner {
@@ -567,7 +681,7 @@ body {
   gap: 6px;
   padding: 4px;
   border-radius: 12px;
-  background-color: var(--bg-terminal);
+  background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
 }
 
@@ -592,9 +706,9 @@ body {
 }
 
 .platform-option.is-selected {
-  background-color: var(--accent-gold-soft);
-  border-color: var(--border-gold);
-  color: var(--accent-gold);
+  background-color: var(--accent-emerald-soft);
+  border-color: rgba(20, 108, 67, 0.38);
+  color: var(--accent-emerald);
 }
 
 .platform-option:disabled {
@@ -619,7 +733,7 @@ body {
   padding: 12px 16px;
   border-radius: var(--radius-control);
   border: 1px solid var(--border-subtle);
-  background-color: var(--bg-terminal);
+  background-color: var(--bg-surface);
   color: var(--text-primary);
   font-family: var(--font-body);
   font-size: var(--text-body);
@@ -631,8 +745,8 @@ body {
 }
 
 .waitlist-input:focus {
-  border-color: var(--accent-gold);
-  background-color: var(--bg-canvas);
+  border-color: var(--accent-emerald);
+  background-color: #ffffff;
 }
 
 .waitlist-input--invalid {
@@ -655,11 +769,12 @@ body {
   font-family: var(--font-body);
   font-size: var(--text-body);
   font-weight: 700;
+  letter-spacing: -0.01em;
   white-space: nowrap;
   text-decoration: none;
   cursor: pointer;
   border: 1px solid transparent;
-  transition: background-color 180ms var(--ease-out), border-color 180ms var(--ease-out), transform 140ms var(--ease-out), opacity 160ms var(--ease-out);
+  transition: background-color 180ms var(--ease-out), border-color 180ms var(--ease-out), color 180ms var(--ease-out), transform 140ms var(--ease-out), opacity 160ms var(--ease-out);
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -670,7 +785,7 @@ body {
 .btn-primary {
   background-color: var(--accent-emerald);
   color: var(--accent-emerald-ink);
-  border-color: rgba(255, 255, 255, 0.16);
+  border-color: rgba(19, 42, 32, 0.14);
 }
 
 .btn-primary:hover:not(:disabled) {
@@ -686,6 +801,17 @@ body {
   display: none;
 }
 
+.btn-secondary {
+  background-color: var(--bg-elevated);
+  border-color: var(--border-gold);
+  color: var(--text-primary);
+}
+
+.btn-secondary:hover {
+  background-color: var(--accent-gold-soft);
+  color: var(--accent-emerald);
+}
+
 .btn-discord {
   background-color: var(--discord-bg);
   border-color: var(--discord-border);
@@ -694,7 +820,17 @@ body {
 
 .btn-discord:hover {
   background-color: var(--discord-bg-hover);
-  border-color: rgba(165, 180, 252, 0.75);
+  border-color: rgba(165, 180, 252, 0.85);
+}
+
+.waitlist-status .btn-discord {
+  background-color: var(--accent-emerald);
+  border-color: transparent;
+  color: var(--accent-emerald-ink);
+}
+
+.waitlist-status .btn-discord:hover {
+  background-color: var(--accent-emerald-hover);
 }
 
 .btn-arrow {
@@ -715,15 +851,24 @@ body {
 .platform-option:focus-visible,
 .seg-btn:focus-visible,
 .nav-link:focus-visible,
-.brand-link:focus-visible {
-  outline: 2px solid var(--accent-gold);
+.brand-link:focus-visible,
+.footer-link:focus-visible,
+.fact-link:focus-visible,
+.asset-download:focus-visible {
+  outline: 2px solid var(--accent-emerald);
   outline-offset: 2px;
+}
+
+.band-dark .btn:focus-visible,
+.band-dark .seg-btn:focus-visible,
+.band-dark .footer-link:focus-visible {
+  outline-color: var(--band-gold);
 }
 
 /* Inline Waitlist Status */
 .waitlist-status {
   border-radius: var(--radius-control);
-  padding: 14px 16px;
+  padding: 16px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -731,13 +876,13 @@ body {
 }
 
 .waitlist-status--success {
-  background-color: rgba(16, 185, 129, 0.1);
-  border: 1px solid rgba(110, 231, 183, 0.36);
+  background-color: var(--accent-emerald-soft);
+  border: 1px solid rgba(20, 108, 67, 0.34);
 }
 
 .waitlist-status--error {
-  background-color: rgba(224, 122, 122, 0.1);
-  border: 1px solid rgba(252, 165, 165, 0.42);
+  background-color: rgba(168, 60, 23, 0.09);
+  border: 1px solid rgba(168, 60, 23, 0.38);
 }
 
 .waitlist-status-text {
@@ -747,7 +892,7 @@ body {
 }
 
 .waitlist-status--success .waitlist-status-text {
-  color: var(--accent-cash);
+  color: var(--accent-emerald);
 }
 
 .waitlist-status--error .waitlist-status-text {
@@ -755,12 +900,8 @@ body {
 }
 
 /* ==========================================================================
-   Section 6: Community Band & Footer
+   Section 7: Community Band & Footer (Dark Imperial Storm Finish)
    ========================================================================== */
-
-.community-section {
-  border-top: 0;
-}
 
 .community-inner {
   display: flex;
@@ -774,7 +915,7 @@ body {
 }
 
 .site-footer {
-  border-top: 1px solid var(--border-subtle);
+  border-top: 1px solid var(--band-border-subtle);
   padding-block: 28px;
   padding-bottom: max(28px, env(safe-area-inset-bottom));
 }
@@ -782,7 +923,7 @@ body {
 .footer-inner {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
 }
 
 .footer-brand,
@@ -790,12 +931,14 @@ body {
 .footer-link {
   margin: 0;
   font-size: var(--text-sm);
-  color: var(--text-secondary);
+  color: var(--band-text-secondary);
 }
 
 .footer-brand {
-  color: var(--text-primary);
-  font-weight: 600;
+  color: var(--band-text-primary);
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
 }
 
 .footer-meta {
@@ -806,40 +949,36 @@ body {
 }
 
 .footer-link {
-  color: var(--text-secondary);
+  color: var(--band-gold);
   text-decoration: none;
-  border-bottom: 1px solid var(--border-subtle);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.4);
   transition: color 160ms var(--ease-out), border-color 160ms var(--ease-out);
 }
 
 .footer-link:hover {
-  color: var(--text-primary);
-  border-bottom-color: var(--accent-gold);
-}
-
-.footer-link:focus-visible {
-  outline: 2px solid var(--accent-gold);
-  outline-offset: 2px;
+  color: var(--band-text-primary);
+  border-bottom-color: var(--band-text-primary);
 }
 
 /* ==========================================================================
-   Press Kit Dossier (/presskit)
+   Press Kit Dossier (/presskit — Warm Ivory Editorial Sheet)
    ========================================================================== */
 
 .press-masthead {
   padding-top: calc(96px + env(safe-area-inset-top));
   padding-bottom: 48px;
-  background-image: radial-gradient(ellipse 70% 55% at 50% 0%, rgba(212, 175, 55, 0.08), transparent 72%);
+  background-color: var(--bg-canvas);
+  background-image: radial-gradient(ellipse 70% 55% at 50% 0%, rgba(212, 175, 55, 0.16), transparent 72%);
 }
 
 .press-title {
   margin: 0;
-  max-width: 18ch;
+  max-width: 20ch;
   font-family: var(--font-display);
-  font-size: clamp(2.25rem, 5vw, 3.75rem);
-  font-weight: 700;
-  line-height: 1.02;
-  letter-spacing: -0.035em;
+  font-size: clamp(2rem, 4.2vw, 3.35rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
   text-wrap: balance;
   color: var(--text-primary);
 }
@@ -888,20 +1027,15 @@ body {
 }
 
 .fact-link {
-  color: var(--accent-gold);
+  color: var(--accent-emerald);
   text-decoration: none;
-  border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+  border-bottom: 1px solid rgba(20, 108, 67, 0.36);
   transition: color 160ms var(--ease-out), border-color 160ms var(--ease-out);
 }
 
 .fact-link:hover {
   color: var(--text-primary);
   border-bottom-color: var(--text-primary);
-}
-
-.fact-link:focus-visible {
-  outline: 2px solid var(--accent-gold);
-  outline-offset: 2px;
 }
 
 .press-editorial-col {
@@ -915,7 +1049,7 @@ body {
   margin-top: 20px;
   padding: 24px;
   border-radius: 14px;
-  background-color: var(--bg-surface);
+  background-color: var(--bg-canvas);
   border: 1px solid var(--border-subtle);
 }
 
@@ -924,7 +1058,7 @@ body {
   max-width: 62ch;
   font-size: var(--text-body);
   color: var(--text-primary);
-  line-height: 1.6;
+  line-height: 1.62;
 }
 
 .pitch-actions {
@@ -935,21 +1069,10 @@ body {
   gap: 12px 16px;
 }
 
-.btn-secondary {
-  background-color: var(--bg-elevated);
-  border-color: var(--border-gold);
-  color: var(--accent-gold);
-}
-
-.btn-secondary:hover {
-  background-color: var(--accent-gold-soft);
-  color: var(--text-primary);
-}
-
 .pitch-status {
   font-size: var(--text-sm);
-  font-weight: 500;
-  color: var(--accent-cash);
+  font-weight: 600;
+  color: var(--accent-emerald);
 }
 
 .highlights-list {
@@ -970,7 +1093,7 @@ body {
 
 .asset-group-title {
   margin: 0 0 18px;
-  font-family: var(--font-display);
+  font-family: var(--font-body);
   font-size: var(--text-body);
   font-weight: 700;
   color: var(--text-primary);
@@ -982,10 +1105,6 @@ body {
   gap: 20px;
 }
 
-.asset-grid--single {
-  max-width: 380px;
-}
-
 .asset-slot {
   display: flex;
   flex-direction: column;
@@ -993,7 +1112,7 @@ body {
   gap: 14px;
   padding: 18px;
   border-radius: 14px;
-  background-color: var(--bg-terminal);
+  background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   min-width: 0;
 }
@@ -1001,7 +1120,7 @@ body {
 .asset-preview {
   width: 100%;
   border-radius: 10px;
-  background-color: #0b0d11;
+  background-color: var(--bg-elevated);
   border: 1px solid var(--border-subtle);
   overflow: hidden;
   display: flex;
@@ -1011,22 +1130,18 @@ body {
 
 .asset-preview--icon {
   aspect-ratio: 1 / 1;
-  padding: 20px;
+  max-height: 280px;
+  padding: 18px;
+  background-color: #f2ede6;
+}
+
+.asset-preview--feature {
+  aspect-ratio: 1024 / 500;
+  background-color: #0e1b17;
 }
 
 .asset-preview--screenshot {
   aspect-ratio: 9 / 16;
-}
-
-.asset-preview--video-landscape {
-  aspect-ratio: 16 / 9;
-  background-color: #000000;
-}
-
-.asset-preview--video-portrait {
-  aspect-ratio: 9 / 16;
-  max-height: 440px;
-  background-color: #000000;
 }
 
 .asset-img {
@@ -1036,17 +1151,8 @@ body {
   object-fit: cover;
 }
 
-.asset-img--icon {
+.asset-img--contain {
   object-fit: contain;
-  border-radius: 14px;
-}
-
-.asset-video {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  background-color: #000000;
 }
 
 .asset-meta {
@@ -1057,7 +1163,7 @@ body {
 
 .asset-name {
   margin: 0;
-  font-family: var(--font-display);
+  font-family: var(--font-body);
   font-size: var(--text-body);
   font-weight: 700;
   color: var(--text-primary);
@@ -1088,14 +1194,9 @@ body {
 }
 
 .asset-download:hover {
-  background-color: var(--accent-gold-soft);
-  border-color: var(--border-gold);
-  color: var(--accent-gold);
-}
-
-.asset-download:focus-visible {
-  outline: 2px solid var(--accent-gold);
-  outline-offset: 2px;
+  background-color: var(--accent-emerald-soft);
+  border-color: rgba(20, 108, 67, 0.42);
+  color: var(--accent-emerald);
 }
 
 /* ==========================================================================
@@ -1104,11 +1205,15 @@ body {
 
 @media (max-width: 480px) {
   .header-inner {
-    gap: 12px;
+    gap: 10px;
+  }
+
+  .brand-wordmark {
+    font-size: 1rem;
   }
 
   .site-nav {
-    gap: 16px;
+    gap: 12px;
   }
 
   .nav-link--hide-mobile {
@@ -1141,17 +1246,17 @@ body {
     padding-bottom: 56px;
   }
 
-  .press-dossier-grid {
-    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-    gap: 56px;
-  }
-
   .device-frame--side {
     display: block;
   }
 
+  .world-grid {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 48px;
+  }
+
   .tour-grid {
-    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
     gap: 56px;
   }
 
@@ -1170,6 +1275,11 @@ body {
   .ledger-lead {
     position: sticky;
     top: 96px;
+  }
+
+  .press-dossier-grid {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: 56px;
   }
 
   .waitlist-fields {
@@ -1219,6 +1329,7 @@ body {
   .fact-link,
   .asset-download,
   .seg-btn,
+  .world-frame img,
   .device-frame--tour img,
   .platform-option,
   .waitlist-input,
